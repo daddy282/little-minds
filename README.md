@@ -1,4 +1,3 @@
-Warning: fs was declared with const; use let for reassignable variables.
 # Little Minds
 
 An interactive Aerisprite ecosystem simulation. Each creature runs a connectome-based fruit-fly brain with additional brain modules; the project combines the browser simulation, its generated data, source data, build scripts, experiments, and design notes.

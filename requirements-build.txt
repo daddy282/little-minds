@@ -1,0 +1,5 @@
+numpy
+pandas
+pyarrow
+brian2
+joblib

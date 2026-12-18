@@ -1,0 +1,23 @@
+const fs=require('fs'),zlib=require('zlib'); require('./site/brain.js'); require('./site/world.js');
+const meta=JSON.parse(fs.readFileSync('site/meta.json')), gmeta=JSON.parse(fs.readFileSync('site/grafts.json'));
+const f=zlib.gunzipSync(fs.readFileSync('site/connectome.bin')), g=zlib.gunzipSync(fs.readFileSync('site/grafts.bin'));
+const S=FlyBrain.decode(new Uint8Array(f.buffer,f.byteOffset,f.length),new Uint8Array(g.buffer,g.byteOffset,g.length),meta,gmeta);
+const calib=JSON.parse(fs.readFileSync('site/calibration.json'));
+const W=new FlyWorld.World(S,{seed:7,brainMs:10});
+const rng=FlyBrain.mulberry(5);
+for(let i=0;i<6;i++){const gm=FlyBrain.newGenome(S,rng);
+  S.gmeta.bridge_classes.forEach((c,k)=>gm.bridge[k]=calib.start_gains[c.name]||0); W.addCreature(gm);}
+const t0=Date.now();
+for(let k=0;k<1400;k++) W.step();
+const a=W.alive();
+console.log('ticks 500 in',Date.now()-t0,'ms');
+console.log('alive',a.length,'births',W.births,'deaths',W.deaths,'pollinations',W.pollinations);
+console.log('stages',JSON.stringify(a.reduce((o,c)=>(o[c.stage]=(o[c.stage]||0)+1,o),{})));
+console.log('behaviours',JSON.stringify(a.reduce((o,c)=>(o[c.behaviour]=(o[c.behaviour]||0)+1,o),{})));
+console.log('causes',JSON.stringify(W.causes));
+console.log('flowers',W.flowers.length,'fungi',W.fungi.length,'prey',W.prey.length,'webs',W.webs.length,'predators',W.predators.length);
+console.log('max gen',Math.max(0,...a.map(c=>c.genome.generation)));
+console.log('eaten avg',(a.reduce((s,c)=>s+c.eaten,0)/Math.max(1,a.length)).toFixed(1));
+console.log('matings',W.matings,'corpses',W.corpses.length,'torpid',a.filter(c=>c.torpid).length);
+console.log('reserve avg',(a.reduce((s,c)=>s+c.reserve,0)/Math.max(1,a.length)).toFixed(0));
+const two=a.filter(c=>c.parentB); console.log('creatures with two parents:',two.length);

@@ -1,0 +1,166 @@
+{
+ "band": [
+  1.5,
+  14
+ ],
+ "stimulus": {
+  "food_odor": {
+   "L": 34,
+   "R": 20
+  },
+  "danger_odor": {
+   "L": 8,
+   "R": 6
+  },
+  "light": {
+   "L": 14,
+   "R": 14
+  },
+  "touch": {
+   "L": 10,
+   "R": 10
+  },
+  "social": {
+   "L": 10,
+   "R": 6
+  },
+  "sugar": {
+   "L": 20,
+   "R": 20
+  },
+  "wind": {
+   "L": 8,
+   "R": 8
+  }
+ },
+ "probe_ms": 500,
+ "gains": {
+  "sense_to_human_L4": 5,
+  "vision_to_mouse_v1": 10,
+  "mouse_v1_to_human_L4": 5,
+  "fly_KC_to_vl_in": 20,
+  "human_L23_to_crow_ncl": 2.5,
+  "vl_out_to_crow_ncl": 2.5,
+  "crow_arco_to_fly_DN": 1,
+  "human_L5_to_fly_DN": 1,
+  "taste_to_dog_str": 10,
+  "social_to_dog_str": 10,
+  "dog_str_to_fly_DA": 1,
+  "dog_str_to_human_ctx": 0.078,
+  "ven_long_range": 2.5,
+  "ven_to_output": 0.078,
+  "fly_MBON_to_human": 0.078,
+  "crow_to_vl": 5
+ },
+ "rates": {
+  "human_ctx.L23e": 27.46766169154229,
+  "human_ctx.L23i": 15.647577092511014,
+  "human_ctx.L4e": 12.208920187793428,
+  "human_ctx.L4i": 24.131455399061032,
+  "human_ctx.L5e": 28.105820105820104,
+  "human_ctx.L5i": 18.341463414634145,
+  "human_ctx.L6e": 11.717857142857143,
+  "human_ctx.L6i": 15.02608695652174,
+  "mouse_v1.e": 11.397916666666667,
+  "mouse_v1.i": 14.208333333333334,
+  "octopus_vl.in": 14.133333333333333,
+  "octopus_vl.sam": 2.7932804479701354,
+  "octopus_vl.cam": 12.578947368421053,
+  "octopus_vl.out": 25.141552511415526,
+  "crow_pallium.L23e": 8.090395480225988,
+  "crow_pallium.L23i": 1.56,
+  "crow_pallium.L4e": 10.032085561497325,
+  "crow_pallium.L4i": 2.6808510638297873,
+  "crow_pallium.L5e": 3.6097560975609757,
+  "crow_pallium.L5i": 0.4444444444444444,
+  "crow_pallium.L6e": 0,
+  "crow_pallium.L6i": 0,
+  "crow_ncl.wm": 20.126666666666665,
+  "crow_ncl.arco": 19.633333333333333,
+  "dog_str.msn": 5,
+  "dog_str.fsi": 33.6,
+  "cetacean_ven.ven": 7.783333333333333
+ },
+ "method": "each bridge gain searched in dependency order until the population it feeds fires inside a normal band; downstream stages are calibrated with upstream gains already in place",
+ "start_gains": {
+  "sense_to_human_L4": 4,
+  "vision_to_mouse_v1": 8,
+  "mouse_v1_to_human_L4": 4,
+  "fly_KC_to_vl_in": 20,
+  "human_L23_to_crow_ncl": 2,
+  "vl_out_to_crow_ncl": 2.5,
+  "crow_arco_to_fly_DN": 2.6,
+  "human_L5_to_fly_DN": 2.6,
+  "taste_to_dog_str": 12,
+  "social_to_dog_str": 12,
+  "dog_str_to_fly_DA": 1.2,
+  "dog_str_to_human_ctx": 0.094,
+  "ven_long_range": 1.25,
+  "ven_to_output": 0.039,
+  "fly_MBON_to_human": 0.062,
+  "crow_to_vl": 5
+ },
+ "chosen_by": "whole_strong — the configuration that survived longest and gathered the most food in headless trials against a plain fly brain",
+ "trial_results": [
+  {
+   "name": "whole_strong",
+   "alive": 1.5,
+   "survival": 468.2,
+   "food": 241.05211438432815,
+   "energy": 26.078920813385682,
+   "moved": 1678.599324830603,
+   "children": 6.5,
+   "ms": 173288
+  },
+  {
+   "name": "whole_brain",
+   "alive": 2,
+   "survival": 413.9,
+   "food": 242.73350123128048,
+   "energy": 79.55016813734673,
+   "moved": 1416.8073645520076,
+   "children": 7.5,
+   "ms": 170965
+  },
+  {
+   "name": "motor_learn",
+   "alive": 2.5,
+   "survival": 438.2,
+   "food": 187.08633853611826,
+   "energy": 81.90742593045121,
+   "moved": 1320.041305774775,
+   "children": 4,
+   "ms": 102399
+  },
+  {
+   "name": "no_cortex",
+   "alive": 1,
+   "survival": 420.5,
+   "food": 192.62912259717945,
+   "energy": 45.06166234350309,
+   "moved": 1312.5914274355366,
+   "children": 6,
+   "ms": 121671
+  },
+  {
+   "name": "fly_only",
+   "alive": 2,
+   "survival": 426.1,
+   "food": 167.05819689374331,
+   "energy": 74.94102416730215,
+   "moved": 1232.8277667220002,
+   "children": 3,
+   "ms": 91773
+  },
+  {
+   "name": "strong_motor",
+   "alive": 2,
+   "survival": 394.79999999999995,
+   "food": 164.44125260566113,
+   "energy": 66.02045717015379,
+   "moved": 1185.5733780959017,
+   "children": 3.5,
+   "ms": 110264
+  }
+ ]
+}

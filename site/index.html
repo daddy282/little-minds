@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Minds</title>
+<meta name="claude:search" content="A living terrarium of Aerisprites, small winged creatures that each run the complete mapped brain of an adult fruit fly with extra modules grafted in from human, mouse, octopus, crow, dog and dolphin research. They hatch, crawl, pupate, fly, pollinate, hunt and are hunted by four named predators while you set temperature, bloom, prey and predation. An observatory shows one chosen creature's brain turning in three dimensions with its neurons firing, and a resident naturalist writes plain-language reports on what is evolving. Part artificial life simulation, part connectome sandbox, in the spirit of an illustrated field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light dark;
+    --bg:light-dark(#f7f0ee,#15121c);
+    --panel:light-dark(#fffcfa,#1d1926);
+    --panel2:light-dark(#fdf6f3,#231e2e);
+    --ink:light-dark(#2b2430,#f2ecf4);
+    --soft:light-dark(#7c6e7e,#a79bb0);
+    --line:light-dark(#e6dad6,#2f2840);
+    --iris:light-dark(#7b6ac4,#a695ef);
+    --petal:light-dark(#b96a9a,#e398c4);
+    --leaf:light-dark(#4f8f6a,#74c396);
+    --amber:light-dark(#c98a2e,#ecb45c);
+    --ember:light-dark(#c75742,#f08a71);
+    --serif:"Spectral",Georgia,serif;
+  }
+  :root[data-theme=light]{color-scheme:light}
+  :root[data-theme=dark]{color-scheme:dark}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.6 "Inter",-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+  pre,.scroll{overflow-x:auto}
+  h1,h2,h3,.ser{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  header{padding:13px 20px;border-bottom:1px solid var(--line);background:var(--panel);
+    display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--iris),var(--petal),transparent);opacity:.5}
+  h1{margin:0;font-size:27px}
+  h1 em{font-style:italic;color:var(--iris)}
+  .sub{font-size:13px;color:var(--soft);border-left:1px solid var(--line);padding-left:16px}
+  nav{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap}
+  nav a{text-decoration:none;color:var(--soft);padding:7px 15px;border-radius:999px;
+    font-size:13.5px;font-weight:600;border:1px solid transparent}
+  nav a:hover{border-color:var(--line)}
+  nav a.on{background:var(--iris);color:#fff}
+</style>
+<header>
+  <h1>Little <em>Minds</em></h1>
+  <div class="sub" id="headline">waking&hellip;</div>
+  <nav>
+    <a href="#field" id="nav-field">The Field</a>
+    <a href="#observatory" id="nav-observatory">Observatory</a>
+    <a href="#guide" id="nav-guide">Field Guide</a>
+  </nav>
+</header>
+
+<style>
+  #boot{padding:60px 20px;max-width:620px;margin:0 auto;text-align:center}
+  #boot h2{font-size:26px;margin:0 0 8px}
+  #boot p{color:var(--soft);margin:0 0 26px}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .25s;
+    background:linear-gradient(90deg,var(--iris),var(--petal))}
+  #bootlog{margin-top:16px;font-size:12.5px;color:var(--soft);min-height:4em;text-align:left;
+    font-variant-numeric:tabular-nums}
+</style>
+<div id="boot">
+  <h2>Growing a brain</h2>
+  <p>Every creature in this terrarium runs the whole mapped brain of an adult fruit fly, with modules
+     grafted in from five other animals. There is a lot to carry in.</p>
+  <div class="bar"><i id="bootbar"></i></div>
+  <div id="bootlog"></div>
+</div>
+
+<style>
+  main{display:none}
+  main.on{display:block}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;padding:14px;align-items:start}
+  @media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  .card h3{margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--soft);font-family:"Inter",sans-serif;font-weight:700}
+  #stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;background:#2a2a24}
+  #stage canvas{display:block;width:100%;height:auto;cursor:crosshair}
+  #hud{position:absolute;left:11px;top:11px;display:flex;gap:5px;flex-wrap:wrap;pointer-events:none}
+  .chip{background:#ffffffdd;color:#2b2430;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700;
+    backdrop-filter:blur(4px);font-variant-numeric:tabular-nums}
+  #zoomhud{position:absolute;right:11px;top:11px;display:flex;gap:5px}
+  #zoomhud button{padding:4px 11px;min-height:0;font-size:12px;background:#ffffffdd;color:#2b2430;border-color:#0002}
+  label.row{display:block;margin:0 0 10px;font-size:12.5px}
+  label.row b{display:flex;justify-content:space-between;font-weight:600;margin-bottom:2px}
+  label.row b i{font-style:normal;color:var(--iris);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--iris);height:20px}
+  .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--panel2);
+    color:var(--ink);border-radius:9px;padding:8px 13px;cursor:pointer;min-height:38px}
+  button.go{background:var(--iris);border-color:var(--iris);color:#fff}
+  button:focus-visible{outline:3px solid var(--petal);outline-offset:2px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:12px}
+  .stats div{background:var(--panel2);border-radius:9px;padding:6px 9px}
+  .stats span{display:block;color:var(--soft);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+  .stats b{font-size:17px;font-variant-numeric:tabular-nums}
+  #nat{font-size:13.5px}
+  #nat .head{font-family:var(--serif);font-size:17px;margin-bottom:7px;color:var(--iris)}
+  #nat p{margin:0 0 7px}
+  #disp{max-height:240px;overflow-y:auto;font-size:12.5px}
+  #disp div{padding:7px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+  #disp div b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  #events{max-height:150px;overflow-y:auto;font-size:12px}
+  #events div{padding:2px 0;color:var(--soft)}
+  .sparkwrap{display:flex;gap:10px;align-items:center;margin-top:8px}
+  .sparkwrap canvas{flex:1;height:44px;width:100%}
+</style>
+<main id="view-field">
+  <div class="wrap">
+    <div>
+      <div id="stage">
+        <canvas id="world" width="2400" height="1500"></canvas>
+        <div id="hud"></div>
+        <div id="zoomhud"><button id="b-zoomout">Whole field</button><button id="b-follow">Follow</button></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>The Naturalist</h3>
+        <div id="nat"></div>
+        <div class="sparkwrap"><canvas id="spark" width="600" height="88"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Dispatches</h3>
+        <div id="disp"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>The keeper's dials</h3>
+        <label class="row"><b>Temperature <i id="v-temp"></i></b><input type="range" id="s-temp" min="4" max="42" step="1" value="24"></label>
+        <label class="row"><b>Humidity <i id="v-hum"></i></b><input type="range" id="s-hum" min="0" max="1" step="0.05" value="0.6"></label>
+        <label class="row"><b>Bloom <i id="v-bloom"></i></b><input type="range" id="s-bloom" min="0" max="1.5" step="0.05" value="0.6"></label>
+        <label class="row"><b>Small life <i id="v-prey"></i></b><input type="range" id="s-prey" min="0" max="1" step="0.05" value="0.5"></label>
+        <label class="row"><b>Predators <i id="v-pred"></i></b><input type="range" id="s-pred" min="0" max="1" step="0.05" value="0.3"></label>
+        <label class="row"><b>Mutation <i id="v-mut"></i></b><input type="range" id="s-mut" min="0" max="3" step="0.1" value="1"></label>
+        <label class="row"><b>Colony limit <i id="v-pop"></i></b><input type="range" id="s-pop" min="4" max="40" step="1" value="16"></label>
+        <label class="row"><b>Brain time per step <i id="v-ms"></i></b><input type="range" id="s-ms" min="4" max="24" step="1" value="10"></label>
+        <label class="row" style="display:flex;gap:8px;align-items:center">
+          <input type="checkbox" id="s-night" checked style="width:auto;accent-color:var(--iris)"> day and night</label>
+        <div class="btns">
+          <button class="go" id="b-play">Pause</button>
+          <button id="b-ff">Fast forward</button>
+          <button id="b-seed">Release a creature</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>The colony</h3>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="card">
+        <h3>Watching</h3>
+        <div id="focuscard" style="font-size:12.5px;color:var(--soft)">click a creature to follow it</div>
+      </div>
+      <div class="card">
+        <h3>Happening now</h3>
+        <div id="events"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<style>
+  .obswrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;padding:14px;align-items:start}
+  @media(max-width:980px){.obswrap{grid-template-columns:minmax(0,1fr)}}
+  #brainbox{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0c0a14;position:relative}
+  #brainbox canvas{display:block;width:100%;height:auto;cursor:grab}
+  #brainbox canvas:active{cursor:grabbing}
+  #brainhud{position:absolute;left:12px;top:12px;font-size:11.5px;color:#cfc4e0;pointer-events:none}
+  #brainhud b{color:#fff;font-family:var(--serif);font-size:17px;display:block;margin-bottom:3px}
+  #brainctl{position:absolute;right:12px;top:12px;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
+  #brainctl button{padding:4px 10px;min-height:0;font-size:11.5px;background:#ffffff1a;color:#e8e0f4;border-color:#ffffff22}
+  #brainctl button.on{background:var(--iris);border-color:var(--iris);color:#fff}
+  .legend{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;font-size:11.5px}
+  .legend span{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:3px 9px;cursor:pointer}
+  .legend span.off{opacity:.38}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+  .mods{font-size:12px}
+  .mods div{display:flex;justify-content:space-between;gap:8px;padding:2.5px 0}
+  .mods i{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
+  .meter{height:4px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:2px}
+  .meter i{display:block;height:100%;background:var(--iris)}
+  #mutlog{font-size:12.5px;max-height:250px;overflow-y:auto}
+  #mutlog div{padding:3.5px 0;border-bottom:1px solid var(--line)}
+  select{font:inherit;font-size:13px;padding:7px;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);width:100%;min-height:38px}
+</style>
+<main id="view-observatory">
+  <div class="obswrap">
+    <div>
+      <div id="brainbox">
+        <canvas id="brain" width="1180" height="760"></canvas>
+        <div id="brainhud"></div>
+        <div id="brainctl">
+          <button id="b-spin" class="on">Spin</button>
+          <button id="b-ghost" class="on">Show quiet neurons</button>
+          <button id="b-reset">Reset view</button>
+        </div>
+      </div>
+      <div class="legend" id="brainlegend"></div>
+      <div class="card" style="margin-top:14px">
+        <h3>Its body, grown from its brain</h3>
+        <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+          <canvas id="bodycv" width="300" height="220" style="width:300px;max-width:100%;height:auto"></canvas>
+          <div class="mods" id="bodynums" style="flex:1 1 220px"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Chronicled creature</h3>
+        <select id="genpick"></select>
+        <div id="obsinfo" style="font-size:12.5px;margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h3>Firing now</h3>
+        <div class="mods" id="popfire"></div>
+      </div>
+      <div class="card">
+        <h3>What changed in it</h3>
+        <div id="mutlog"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<style>
+  #view-guide .plate{max-width:1080px;margin:14px auto;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;padding:20px}
+  #view-guide h2{font-size:24px;margin:0 0 4px}
+  #view-guide .lede{color:var(--soft);font-size:14px;margin:0 0 18px;max-width:62ch}
+  .species{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .sp{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .sp canvas{width:120px;height:90px}
+  .sp h4{margin:4px 0 1px;font-family:var(--serif);font-size:16px;font-weight:600}
+  .sp .role{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--iris);font-weight:700}
+  .sp p{margin:6px 0 0;font-size:12px;color:var(--soft)}
+  .cyc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+  .cyc .st{text-align:center}
+  .cyc canvas{width:110px;height:90px}
+  .cyc b{display:block;font-family:var(--serif);font-size:15px}
+  .cyc span{font-size:11.5px;color:var(--soft)}
+  .arrow{color:var(--soft);font-size:20px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--soft);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+</style>
+<main id="view-guide">
+  <div class="plate">
+    <h2>The Aerisprite</h2>
+    <p class="lede">A tiny, adaptable flyer with translucent wings and a keen sensory build. Harmless on its own,
+       but vital to a complex food web — prey, predator and pollinator all at once. Every one in this terrarium
+       carries the complete wiring of an adult fruit fly brain, with modules from five other animals grafted on.</p>
+    <div class="cyc" id="cycle"></div>
+  </div>
+  <div class="plate">
+    <h2>Predators</h2>
+    <p class="lede">Four hunters share the habitat, each taking a different part of the life cycle. They get
+       faster and sharper when they feed, and slower when they go hungry.</p>
+    <div class="species" id="predplate"></div>
+  </div>
+  <div class="plate">
+    <h2>Small life</h2>
+    <p class="lede">Six small species live off the habitat's own resources, and feed the Aerisprites in turn.</p>
+    <div class="species" id="preyplate"></div>
+  </div>
+  <div class="plate">
+    <h2>Where these brains come from</h2>
+    <p class="lede">The fly half is the measured wiring itself — every neuron and connection as mapped.
+       Each grafted module is built from published measurements of that animal's brain, listed here rule by rule.</p>
+    <table class="stack" id="provtable"><thead><tr><th>Module</th><th>Rule</th><th>Measured by</th><th>What the paper found</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="plate">
+    <h2>How the grafts are wired in</h2>
+    <p class="lede">These strengths were measured, not chosen: each was searched until the population it feeds
+       settled into a normal firing range, the way a nervous system regulates its own activity. Every creature
+       starts here and evolution moves it.</p>
+    <table class="stack" id="calibtable"><thead><tr><th>Bridge</th><th>Strength</th><th>Why this connection exists</th></tr></thead><tbody></tbody></table>
+  </div>
+</main>
+
+<script src="brain.js"></script>
+<script src="world.js"></script>
+<script src="naturalist.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+</script>
+</body>
+</html>

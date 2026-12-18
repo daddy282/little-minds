@@ -1,0 +1,62 @@
+[
+ {
+  "name": "whole_strong",
+  "alive": 1.5,
+  "survival": 468.2,
+  "food": 241.05211438432815,
+  "energy": 26.078920813385682,
+  "moved": 1678.599324830603,
+  "children": 6.5,
+  "ms": 173288
+ },
+ {
+  "name": "whole_brain",
+  "alive": 2,
+  "survival": 413.9,
+  "food": 242.73350123128048,
+  "energy": 79.55016813734673,
+  "moved": 1416.8073645520076,
+  "children": 7.5,
+  "ms": 170965
+ },
+ {
+  "name": "motor_learn",
+  "alive": 2.5,
+  "survival": 438.2,
+  "food": 187.08633853611826,
+  "energy": 81.90742593045121,
+  "moved": 1320.041305774775,
+  "children": 4,
+  "ms": 102399
+ },
+ {
+  "name": "no_cortex",
+  "alive": 1,
+  "survival": 420.5,
+  "food": 192.62912259717945,
+  "energy": 45.06166234350309,
+  "moved": 1312.5914274355366,
+  "children": 6,
+  "ms": 121671
+ },
+ {
+  "name": "fly_only",
+  "alive": 2,
+  "survival": 426.1,
+  "food": 167.05819689374331,
+  "energy": 74.94102416730215,
+  "moved": 1232.8277667220002,
+  "children": 3,
+  "ms": 91773
+ },
+ {
+  "name": "strong_motor",
+  "alive": 2,
+  "survival": 394.79999999999995,
+  "food": 164.44125260566113,
+  "energy": 66.02045717015379,
+  "moved": 1185.5733780959017,
+  "children": 3.5,
+  "ms": 110264
+ }
+]
